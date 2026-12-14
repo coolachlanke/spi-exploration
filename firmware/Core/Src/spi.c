@@ -79,7 +79,7 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle)
     PA5     ------> SPI1_SCK
     PA6     ------> SPI1_MISO
     */
-    GPIO_InitStruct.Pin = OLED_SPI_MOSI_Pin|OLED_SPI_CLK_Pin|OLED_SPI_MISO_Pin;
+    GPIO_InitStruct.Pin = SPI_MOSI_Pin|SPI_CLK_Pin|SPI_MISO_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -108,7 +108,7 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
     PA5     ------> SPI1_SCK
     PA6     ------> SPI1_MISO
     */
-    HAL_GPIO_DeInit(GPIOA, OLED_SPI_MOSI_Pin|OLED_SPI_CLK_Pin|OLED_SPI_MISO_Pin);
+    HAL_GPIO_DeInit(GPIOA, SPI_MOSI_Pin|SPI_CLK_Pin|SPI_MISO_Pin);
 
   /* USER CODE BEGIN SPI1_MspDeInit 1 */
 

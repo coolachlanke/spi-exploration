@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.3,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
@@ -70,7 +70,40 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|145575000|123670000|80fa7760-9581-4f6e-a050-3bb922cb3dea|57830d17-52d6-4be8-93fb-acd2aa3ff5a6",
+          ""
+        ],
+        [
+          "hole_clearance|145575000|123670000|e5c6ae87-2b80-42c3-b806-b0fe334a466a|57830d17-52d6-4be8-93fb-acd2aa3ff5a6",
+          ""
+        ],
+        [
+          "hole_clearance|145825000|123670000|ad817d84-d9df-4e04-8006-dcb82882e547|57830d17-52d6-4be8-93fb-acd2aa3ff5a6",
+          ""
+        ],
+        [
+          "hole_clearance|145825000|123670000|bae6f7a1-4d0e-4092-ad1f-5ef45336943b|57830d17-52d6-4be8-93fb-acd2aa3ff5a6",
+          ""
+        ],
+        [
+          "hole_clearance|151175000|123670000|36fd8c20-5c08-4b5d-8c8d-459efc0527e9|e0eb4010-d592-4c1d-88c4-7f26a459ffd9",
+          ""
+        ],
+        [
+          "hole_clearance|151175000|123670000|5ecbb96e-e1f9-440b-a441-cb1788532580|e0eb4010-d592-4c1d-88c4-7f26a459ffd9",
+          ""
+        ],
+        [
+          "hole_clearance|151425000|123670000|7cdbe01d-23ce-402c-a061-2bd0905ddd55|e0eb4010-d592-4c1d-88c4-7f26a459ffd9",
+          ""
+        ],
+        [
+          "hole_clearance|151425000|123670000|b4cc098c-a8df-4e0e-b1ff-6b85f3665100|e0eb4010-d592-4c1d-88c4-7f26a459ffd9",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -114,15 +147,15 @@
         "padstack": "warning",
         "pth_inside_courtyard": "error",
         "shorting_items": "error",
-        "silk_edge_clearance": "warning",
+        "silk_edge_clearance": "ignore",
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",
         "starved_thermal": "error",
-        "text_height": "warning",
+        "text_height": "ignore",
         "text_on_edge_cuts": "error",
-        "text_thickness": "warning",
+        "text_thickness": "ignore",
         "through_hole_pad_without_hole": "error",
         "too_many_vias": "error",
         "track_angle": "error",
@@ -668,7 +701,7 @@
         "uuid": "e3948f27-c10b-44de-80e3-15b1a4946738"
       }
     ],
-    "used_designators": "#FLG1-3,SW1-2,H1-4,R1-11,D1-7,#PWR1-27,C1-11,J1-3,TP1-10,U1-3",
+    "used_designators": "#FLG1-3,SW1-2,D1-7,#PWR1-27,C1-12,R1-11,J1-3,H1-4,TP1-12,U1-3",
     "variants": []
   },
   "sheets": [

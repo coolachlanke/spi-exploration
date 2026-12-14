@@ -57,12 +57,30 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define OLED_SPI_MOSI_Pin GPIO_PIN_2
-#define OLED_SPI_MOSI_GPIO_Port GPIOA
-#define OLED_SPI_CLK_Pin GPIO_PIN_5
-#define OLED_SPI_CLK_GPIO_Port GPIOA
-#define OLED_SPI_MISO_Pin GPIO_PIN_6
-#define OLED_SPI_MISO_GPIO_Port GPIOA
+#define SPI_MOSI_Pin GPIO_PIN_2
+#define SPI_MOSI_GPIO_Port GPIOA
+#define SPI_CS_BME_Pin GPIO_PIN_3
+#define SPI_CS_BME_GPIO_Port GPIOA
+#define SPI_CS_OLED_Pin GPIO_PIN_4
+#define SPI_CS_OLED_GPIO_Port GPIOA
+#define SPI_CLK_Pin GPIO_PIN_5
+#define SPI_CLK_GPIO_Port GPIOA
+#define SPI_MISO_Pin GPIO_PIN_6
+#define SPI_MISO_GPIO_Port GPIOA
+#define USER_BTN_Pin GPIO_PIN_1
+#define USER_BTN_GPIO_Port GPIOB
+#define OLED_RES_Pin GPIO_PIN_8
+#define OLED_RES_GPIO_Port GPIOA
+#define OLED_DC_Pin GPIO_PIN_9
+#define OLED_DC_GPIO_Port GPIOA
+#define MCU_LED_4_Pin GPIO_PIN_5
+#define MCU_LED_4_GPIO_Port GPIOB
+#define MCU_LED_3_Pin GPIO_PIN_6
+#define MCU_LED_3_GPIO_Port GPIOB
+#define MCU_LED_2_Pin GPIO_PIN_7
+#define MCU_LED_2_GPIO_Port GPIOB
+#define MCU_LED_1_Pin GPIO_PIN_8
+#define MCU_LED_1_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

@@ -4841,6 +4841,18 @@
 		)
 		(uuid "36e02437-0ad6-4c74-9c50-13233c23fc09")
 	)
+	(text "UART"
+		(exclude_from_sim no)
+		(at 261.62 55.88 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(thickness 0.2032)
+				(bold yes)
+			)
+		)
+		(uuid "3b3045e7-7c25-4765-a24d-f1f25ccef7a7")
+	)
 	(text "BME280"
 		(exclude_from_sim no)
 		(at 222.25 69.85 0)
@@ -5238,6 +5250,18 @@
 		(uuid "f9957f6d-b773-40bf-90e5-0ef9eebc98f9")
 	)
 	(junction
+		(at 205.74 144.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1135ea01-f36c-4f67-ae75-b9d86d8a1f45")
+	)
+	(junction
+		(at 205.74 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1e906f6e-b4f4-4e4c-95c5-959dc51e7eb5")
+	)
+	(junction
 		(at 106.68 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5446,10 +5470,6 @@
 		(uuid "16ae393b-dd07-490f-90a4-4ed04dbd282b")
 	)
 	(no_connect
-		(at 173.99 81.28)
-		(uuid "2abb009d-3ee3-41fd-b857-76c97b5c8810")
-	)
-	(no_connect
 		(at 54.61 99.06)
 		(uuid "2cccb51e-2d1f-40f1-8036-823f8f1d2a2c")
 	)
@@ -5476,10 +5496,6 @@
 	(no_connect
 		(at 133.35 116.84)
 		(uuid "8238f894-d843-492a-8fca-95c029994615")
-	)
-	(no_connect
-		(at 173.99 78.74)
-		(uuid "a59a2bce-de28-44a3-af5e-420f82f26b43")
 	)
 	(no_connect
 		(at 173.99 111.76)
@@ -5544,6 +5560,16 @@
 			(type default)
 		)
 		(uuid "01979ef9-ffe7-4270-8ab5-0cff3d26732d")
+	)
+	(wire
+		(pts
+			(xy 195.58 143.51) (xy 195.58 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "021f2e04-6121-4468-98df-5b69c439f2c8")
 	)
 	(wire
 		(pts
@@ -5847,6 +5873,16 @@
 	)
 	(wire
 		(pts
+			(xy 173.99 81.28) (xy 176.53 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f47248b-d0c0-4798-9346-e97e9e1ed63c")
+	)
+	(wire
+		(pts
 			(xy 259.08 96.52) (xy 261.62 96.52)
 		)
 		(stroke
@@ -5874,6 +5910,16 @@
 			(type default)
 		)
 		(uuid "32fa956b-9186-449d-bb47-96aecce803d8")
+	)
+	(wire
+		(pts
+			(xy 259.08 62.23) (xy 261.62 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "351f7750-cadf-48e8-be81-c299307abaf9")
 	)
 	(wire
 		(pts
@@ -6297,6 +6343,16 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 135.89) (xy 195.58 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66e1dd8e-bf7c-4b1b-a70e-b7655bc99330")
+	)
+	(wire
+		(pts
 			(xy 54.61 85.09) (xy 55.88 85.09)
 		)
 		(stroke
@@ -6497,6 +6553,16 @@
 	)
 	(wire
 		(pts
+			(xy 173.99 78.74) (xy 176.53 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "806b1e12-c06c-4a3c-8304-e4193df9dcd4")
+	)
+	(wire
+		(pts
 			(xy 133.35 83.82) (xy 107.95 83.82)
 		)
 		(stroke
@@ -6614,6 +6680,16 @@
 			(type default)
 		)
 		(uuid "9c67372b-2587-483a-9dd6-b0567d5fd2bb")
+	)
+	(wire
+		(pts
+			(xy 195.58 144.78) (xy 205.74 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fb7da8a-115d-424f-9af0-0e5192932d6d")
 	)
 	(wire
 		(pts
@@ -6784,6 +6860,16 @@
 			(type default)
 		)
 		(uuid "b1085a46-0a90-47c8-9dde-8fdfa0632448")
+	)
+	(wire
+		(pts
+			(xy 195.58 132.08) (xy 205.74 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2f33b3f-85a7-4ed7-b82a-92735aff4ae7")
 	)
 	(wire
 		(pts
@@ -7264,6 +7350,16 @@
 			(type default)
 		)
 		(uuid "eabe6a7c-a0a8-4dc1-b419-705094031718")
+	)
+	(wire
+		(pts
+			(xy 261.62 59.69) (xy 259.08 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb07beea-4309-4843-84bb-3e23439f17dc")
 	)
 	(wire
 		(pts
@@ -11681,6 +11777,16 @@
 		)
 		(uuid "3d9eb034-426b-4a9b-905f-8b9697784195")
 	)
+	(label "UART_TX"
+		(at 176.53 78.74 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e151507-929a-4ef6-8fd3-bbc73567023a")
+	)
 	(label "USER_BTN"
 		(at 41.91 146.05 0)
 		(effects
@@ -11761,6 +11867,16 @@
 		)
 		(uuid "6fcc9dbd-70df-480d-8a6c-adebabcdb015")
 	)
+	(label "UART_RX"
+		(at 176.53 81.28 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ff6418a-ba4c-4092-ba39-7cc2bd91e44c")
+	)
 	(label "SPI_CS_OLED"
 		(at 176.53 88.9 0)
 		(effects
@@ -11790,6 +11906,16 @@
 			(justify left bottom)
 		)
 		(uuid "80d26434-11cd-42ef-94d9-751c1fb3d2ab")
+	)
+	(label "UART_TX"
+		(at 259.08 59.69 180)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a91980c-f343-4671-8763-cd2af560d850")
 	)
 	(label "NRST"
 		(at 144.78 151.13 180)
@@ -11910,6 +12036,16 @@
 			(justify left bottom)
 		)
 		(uuid "dc4d89a4-5556-415b-ae32-73c142e60656")
+	)
+	(label "UART_RX"
+		(at 259.08 62.23 180)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e59e4613-d86b-4b59-b108-627d63ada59e")
 	)
 	(label "MCU_LED_1"
 		(at 113.03 167.64 0)
@@ -12539,12 +12675,115 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 195.58 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "13cc8fb8-efed-4a8f-891e-a12b534f78dd")
+		(property "Reference" "C11"
+			(at 198.12 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4u7"
+			(at 198.12 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 196.5452 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/2131-CL21A475KAQNNNE/C1779"
+			(at 195.58 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MLCC, X5R, 25V"
+			(at 195.58 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0805"
+			(at 198.12 142.2401 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C1779"
+			(at 195.58 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c2c74543-8bb1-4cc1-9c2f-3d7097866854")
+		)
+		(pin "2"
+			(uuid "5208fac1-2e3b-474a-be8d-ed256463ed72")
+		)
+		(instances
+			(project "spi-exploration"
+				(path "/e3948f27-c10b-44de-80e3-15b1a4946738"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 39.37 120.65 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -12785,7 +13024,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d66ba77-91c1-4420-81ea-0597ad6f28bc")
-		(property "Reference" "C11"
+		(property "Reference" "C12"
 			(at 38.1 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12871,7 +13110,7 @@
 		(instances
 			(project "spi-exploration"
 				(path "/e3948f27-c10b-44de-80e3-15b1a4946738"
-					(reference "C11")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -13507,7 +13746,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -15606,7 +15845,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -15787,7 +16026,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16722,7 +16961,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16914,7 +17153,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17327,6 +17566,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 261.62 59.69 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c18212d1-5ba3-4e58-9c7e-0a0bb9c767bd")
+		(property "Reference" "TP11"
+			(at 268.605 59.69 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 263.6521 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 261.62 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 261.62 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c86a61e-9ea6-4f3e-be46-4f351a488945")
+		)
+		(instances
+			(project "spi-exploration"
+				(path "/e3948f27-c10b-44de-80e3-15b1a4946738"
+					(reference "TP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 36.83 171.45 0)
 		(unit 1)
@@ -17409,7 +17726,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17661,7 +17978,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17921,7 +18238,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17999,7 +18316,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18641,6 +18958,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 261.62 62.23 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eb29cc00-6374-43dd-ac28-0561d715f963")
+		(property "Reference" "TP12"
+			(at 268.605 62.23 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 263.6521 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 261.62 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 261.62 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "785d7bf6-3979-439f-9ebf-80746288f38e")
+		)
+		(instances
+			(project "spi-exploration"
+				(path "/e3948f27-c10b-44de-80e3-15b1a4946738"
+					(reference "TP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 55.88 185.42 90)
 		(unit 1)
@@ -19161,7 +19556,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
