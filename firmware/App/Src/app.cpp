@@ -2,6 +2,8 @@
 #include "main.h"
 #include "usbd_core.h"
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
 
 extern "C" USBD_HandleTypeDef hUsbDeviceFS;
@@ -39,11 +41,26 @@ constexpr std::uint32_t kSystemMemoryAddr = 0x1FFF0000U;
   }
 }
 
-constexpr std::uint32_t kHeartbeatPeriodMs = 500U;
-std::uint32_t gLastToggleMs = 0U;
+struct Led {
+  GPIO_TypeDef *mPort;
+  std::uint16_t mPin;
+};
+
+constexpr std::uint32_t kWaveStepMs = 100U;
+
+const std::array<Led, 4U> kLeds = {{
+    {MCU_LED_1_GPIO_Port, MCU_LED_1_Pin},
+    {MCU_LED_2_GPIO_Port, MCU_LED_2_Pin},
+    {MCU_LED_3_GPIO_Port, MCU_LED_3_Pin},
+    {MCU_LED_4_GPIO_Port, MCU_LED_4_Pin},
+}};
+
+std::size_t gWaveIndex = 0U;
+std::uint32_t gLastWaveStepMs = 0U;
 } // namespace
 
 void appInit(void) {
+  // Make-shift 'BOOT' functionality using 'USER' button
   HAL_Delay(10U);
   if (HAL_GPIO_ReadPin(USER_BTN_GPIO_Port, USER_BTN_Pin) == GPIO_PIN_RESET) {
     jumpToBootloader();
@@ -54,9 +71,11 @@ void appInit(void) {
 void appTick(void) {
   const std::uint32_t nowMs = HAL_GetTick();
 
-  // Heartbeat LED task
-  if (nowMs - gLastToggleMs >= kHeartbeatPeriodMs) {
-    gLastToggleMs = nowMs;
-    HAL_GPIO_TogglePin(MCU_LED_1_GPIO_Port, MCU_LED_1_Pin);
+  // Heartbeat LED wave task
+  if (nowMs - gLastWaveStepMs >= kWaveStepMs) {
+    gLastWaveStepMs = nowMs;
+    const Led &led = kLeds[gWaveIndex];
+    HAL_GPIO_TogglePin(led.mPort, led.mPin);
+    gWaveIndex = (gWaveIndex + 1U) % kLeds.size();
   }
 }
