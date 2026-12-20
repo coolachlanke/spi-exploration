@@ -76,10 +76,23 @@ std::uint8_t bmeReadChipId() {
   HAL_GPIO_WritePin(SPI_CS_BME_GPIO_Port, SPI_CS_BME_Pin, GPIO_PIN_SET);
 
   if (status != HAL_OK) {
-    return 0x00U;
+    return 0xEEU;
   }
 
   return rx[1];
+}
+
+std::uint8_t gChipId = 0x00U;
+std::uint32_t gLastNibbleMs = 0U;
+std::uint8_t gNibblePhase = 0U;
+constexpr std::uint32_t kNibbleStepMs = 1000U;
+
+void showNibble(const std::uint8_t nibble) {
+  for (std::size_t i = 0U; i < kLeds.size(); ++i) {
+    const bool on = ((static_cast<unsigned int>(nibble) >> i) & 0x01U) != 0U;
+    HAL_GPIO_WritePin(kLeds[i].mPort, kLeds[i].mPin,
+                      on ? GPIO_PIN_SET : GPIO_PIN_RESET);
+  }
 }
 
 } // namespace
@@ -91,7 +104,9 @@ void appInit(void) {
     jumpToBootloader();
   }
 
-  gBmeOk = (bmeReadChipId() == kBmeChipIdExpected);
+  __HAL_SPI_ENABLE(&hspi1);
+  gChipId = bmeReadChipId();
+  gBmeOk = (gChipId == kBmeChipIdExpected);
 }
 
 // Superloop
@@ -105,10 +120,20 @@ void appTick(void) {
       const Led &led = kLeds[gWaveIndex];
       HAL_GPIO_TogglePin(led.mPort, led.mPin);
       gWaveIndex = (gWaveIndex + 1U) % kLeds.size();
-    } else {
-      for (const Led &led : kLeds) {
-        HAL_GPIO_TogglePin(led.mPort, led.mPin);
+    } else if (nowMs - gLastNibbleMs >= kNibbleStepMs) {
+      gLastNibbleMs = nowMs;
+      switch (gNibblePhase) {
+      case 0U:
+        showNibble(static_cast<std::uint8_t>(gChipId >> 4U));
+        break;
+      case 1U:
+        showNibble(static_cast<std::uint8_t>(gChipId & 0x0FU));
+        break;
+      default:
+        showNibble(0x0FU);
+        break; // blank gap marks the start
       }
+      gNibblePhase = static_cast<std::uint8_t>((gNibblePhase + 1U) % 3U);
     }
   }
 }
