@@ -69,10 +69,14 @@ void Error_Handler(void);
 #define SPI_MISO_GPIO_Port GPIOA
 #define USER_BTN_Pin GPIO_PIN_1
 #define USER_BTN_GPIO_Port GPIOB
-#define OLED_RES_Pin GPIO_PIN_8
-#define OLED_RES_GPIO_Port GPIOA
-#define OLED_DC_Pin GPIO_PIN_9
+#define OLED_DC_Pin GPIO_PIN_8
 #define OLED_DC_GPIO_Port GPIOA
+#define OLED_RES_Pin GPIO_PIN_9
+#define OLED_RES_GPIO_Port GPIOA
+#define SWDIO_Pin GPIO_PIN_13
+#define SWDIO_GPIO_Port GPIOA
+#define SWCLK_Pin GPIO_PIN_14
+#define SWCLK_GPIO_Port GPIOA
 #define MCU_LED_4_Pin GPIO_PIN_5
 #define MCU_LED_4_GPIO_Port GPIOB
 #define MCU_LED_3_Pin GPIO_PIN_6

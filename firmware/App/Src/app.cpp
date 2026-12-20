@@ -62,7 +62,7 @@ bool gBmeOk = false;
 constexpr std::uint8_t kBmeRegChipId = 0xD0U;
 constexpr std::uint8_t kBmeReadBit = 0x80U;
 constexpr std::uint8_t kBmeChipIdExpected = 0x60U;
-constexpr std::uint32_t kSpiTimeoutMs = 10U;
+constexpr std::uint32_t kSpiTimeoutMs = 50U;
 
 std::uint8_t bmeReadChipId() {
   const std::array<std::uint8_t, 2U> tx = {
@@ -95,6 +95,81 @@ void showNibble(const std::uint8_t nibble) {
   }
 }
 
+constexpr std::array<std::uint8_t, 5U> kOledAllOnCmds = {
+    0xAEU,        // display off
+    0x8DU, 0x14U, // charge pump on
+    0xA5U,        // entire display on (ignore RAM/framebuffer)
+    0xAFU,        // display on
+};
+
+void oledReset() {
+  HAL_GPIO_WritePin(OLED_RES_GPIO_Port, OLED_RES_Pin, GPIO_PIN_RESET);
+  HAL_Delay(1U);
+  HAL_GPIO_WritePin(OLED_RES_GPIO_Port, OLED_RES_Pin, GPIO_PIN_SET);
+  HAL_Delay(1U);
+}
+
+HAL_StatusTypeDef oledSendCommands(const std::uint8_t *const cmds,
+                                   const std::uint16_t len) {
+  HAL_GPIO_WritePin(OLED_DC_GPIO_Port, OLED_DC_Pin, GPIO_PIN_RESET); // command
+  HAL_GPIO_WritePin(SPI_CS_OLED_GPIO_Port, SPI_CS_OLED_Pin, GPIO_PIN_RESET);
+  const HAL_StatusTypeDef status =
+      HAL_SPI_Transmit(&hspi1, cmds, len, kSpiTimeoutMs); // no receive
+  HAL_GPIO_WritePin(SPI_CS_OLED_GPIO_Port, SPI_CS_OLED_Pin, GPIO_PIN_SET);
+
+  return status;
+}
+
+constexpr std::size_t kOledWidth = 128U;
+constexpr std::size_t kOledPages = 8U;
+std::array<std::uint8_t, kOledWidth * kOledPages> gFrameBuffer{};
+
+// 5x7 glyphs, one byte per column, bit 0 = top pixel
+constexpr std::array<std::uint8_t, 5U> kGlyphP = {0x7FU, 0x09U, 0x09U, 0x09U,
+                                                  0x06U};
+constexpr std::array<std::uint8_t, 5U> kGlyphO = {0x3EU, 0x41U, 0x41U, 0x41U,
+                                                  0x3EU};
+
+constexpr std::array<std::uint8_t, 9U> kOledInitCmds = {
+    0xAEU,        // display off
+    0x8DU, 0x14U, // charge pump
+    0x20U, 0x00U, // horizontal addressing mode
+    0xA1U,        // segment remap: mirror left-right
+    0xC8U,        // COM scan reversed: mirror top-bottom
+    0xA4U,        // display follows RAM (undo the all-on)
+    0xAFU,
+};
+
+constexpr std::array<std::uint8_t, 6U> kOledFullWindowCmds = {
+    0x21U, 0x00U, 0x7FU, // columns 0..127
+    0x22U, 0x00U, 0x07U, // pages 0..7
+};
+
+HAL_StatusTypeDef oledSendData(const std::uint8_t *const data,
+                               const std::uint16_t len) {
+  HAL_GPIO_WritePin(OLED_DC_GPIO_Port, OLED_DC_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(SPI_CS_OLED_GPIO_Port, SPI_CS_OLED_Pin, GPIO_PIN_RESET);
+  const HAL_StatusTypeDef status =
+      HAL_SPI_Transmit(&hspi1, data, len, kSpiTimeoutMs); // no receive
+  HAL_GPIO_WritePin(SPI_CS_OLED_GPIO_Port, SPI_CS_OLED_Pin, GPIO_PIN_SET);
+
+  return status;
+}
+
+void drawGlyph(const std::size_t page, const std::size_t x,
+               const std::array<std::uint8_t, 5U> &glyph) {
+  for (std::size_t i = 0U; i < glyph.size(); ++i) {
+    gFrameBuffer[(page * kOledWidth) + x + i] = glyph[i];
+  }
+}
+
+void oledFlush() {
+  oledSendCommands(kOledFullWindowCmds.data(),
+                   static_cast<std::uint16_t>(kOledFullWindowCmds.size()));
+  oledSendData(gFrameBuffer.data(),
+               static_cast<std::uint16_t>(gFrameBuffer.size()));
+}
+
 } // namespace
 
 void appInit(void) {
@@ -107,6 +182,15 @@ void appInit(void) {
   __HAL_SPI_ENABLE(&hspi1);
   gChipId = bmeReadChipId();
   gBmeOk = (gChipId == kBmeChipIdExpected);
+
+  oledReset();
+  oledSendCommands(kOledInitCmds.data(),
+                   static_cast<std::uint16_t>(kOledInitCmds.size()));
+
+  drawGlyph(3U, 55U, kGlyphP); // page 3 is roughly the vertical middle
+  drawGlyph(3U, 61U, kGlyphO);
+  drawGlyph(3U, 67U, kGlyphO);
+  oledFlush();
 }
 
 // Superloop
@@ -131,7 +215,7 @@ void appTick(void) {
         break;
       default:
         showNibble(0x0FU);
-        break; // blank gap marks the start
+        break; // '1111' marker
       }
       gNibblePhase = static_cast<std::uint8_t>((gNibblePhase + 1U) % 3U);
     }

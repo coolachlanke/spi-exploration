@@ -49,23 +49,20 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, SPI_CS_BME_Pin|OLED_RES_Pin|OLED_DC_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, SPI_CS_BME_Pin|SPI_CS_OLED_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, OLED_DC_Pin|OLED_RES_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, MCU_LED_4_Pin|MCU_LED_3_Pin|MCU_LED_2_Pin|MCU_LED_1_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : SPI_CS_BME_Pin OLED_RES_Pin OLED_DC_Pin */
-  GPIO_InitStruct.Pin = SPI_CS_BME_Pin|OLED_RES_Pin|OLED_DC_Pin;
+  /*Configure GPIO pins : SPI_CS_BME_Pin SPI_CS_OLED_Pin OLED_DC_Pin OLED_RES_Pin */
+  GPIO_InitStruct.Pin = SPI_CS_BME_Pin|SPI_CS_OLED_Pin|OLED_DC_Pin|OLED_RES_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : SPI_CS_OLED_Pin */
-  GPIO_InitStruct.Pin = SPI_CS_OLED_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(SPI_CS_OLED_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : USER_BTN_Pin */
   GPIO_InitStruct.Pin = USER_BTN_Pin;
